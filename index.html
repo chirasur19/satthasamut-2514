@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ศรัทธาสมุทร 2514 - ระบบทะเบียนและฐานข้อมูลศิษย์เก่าออนไลน์</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    :root {
+      --base-font: 18px;
+      --title-font: 22px;
+      --sub-font: 16px;
+      --btn-font: 18px;
+    }
+    body.font-normal {
+      --base-font: 16px;
+      --title-font: 20px;
+      --sub-font: 14px;
+      --btn-font: 16px;
+    }
+    body.font-large {
+      --base-font: 19px;
+      --title-font: 23px;
+      --sub-font: 17px;
+      --btn-font: 19px;
+    }
+    body.font-xlarge {
+      --base-font: 22px;
+      --title-font: 27px;
+      --sub-font: 20px;
+      --btn-font: 22px;
+    }
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-size: var(--base-font);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dynamic-text { font-size: var(--base-font); line-height: 1.5; }
+    .dynamic-title { font-size: var(--title-font); line-height: 1.35; }
+    .dynamic-sub { font-size: var(--sub-font); line-height: 1.45; }
+    .dynamic-btn { font-size: var(--btn-font); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #pdfPrintableArea, #pdfPrintableArea * { visibility: visible; }
+      #pdfPrintableArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-large min-h-screen pb-16">
+
+  <!-- Header & Top Navigation Tabs -->
+  <header class="bg-[#1e3a8a] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-xl mx-auto px-4 pt-4 pb-3 flex items-center gap-3.5">
+      <!-- School Crest Badge -->
+      <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0 border-2 border-[#facc15]">
+        <svg viewBox="0 0 80 80" class="w-full h-full">
+          <path d="M40 6 L68 18 V40 C68 57 55 69 40 74 C25 69 12 57 12 40 V18 Z" fill="#f8fafc" stroke="#1e3a8a" stroke-width="3.5"/>
+          <path d="M40 10 L64 20 V40 C64 54 53 65 40 69 C27 65 16 54 16 40 V20 Z" fill="none" stroke="#eab308" stroke-width="2"/>
+          <path d="M22 36 Q30 28 38 42 Q28 44 22 36 Z" fill="#2563eb"/>
+          <path d="M58 36 Q50 28 42 42 Q52 44 58 36 Z" fill="#2563eb"/>
+          <path d="M24 46 Q32 42 38 52 Q28 53 24 46 Z" fill="#1e40af"/>
+          <path d="M56 46 Q48 42 42 52 Q52 53 56 46 Z" fill="#1e40af"/>
+          <rect x="37" y="34" width="6" height="24" rx="2" fill="#eab308"/>
+          <polygon points="34,34 46,34 43,40 37,40" fill="#ca8a04"/>
+          <path d="M40 14 C46 21 47 28 40 33 C33 28 34 21 40 14 Z" fill="#ef4444"/>
+          <path d="M40 19 C43 23 43 27 40 31 C37 27 37 23 40 19 Z" fill="#facc15"/>
+          <path d="M20 58 Q40 66 60 58 L57 65 Q40 72 23 65 Z" fill="#eab308"/>
+          <text x="40" y="64" font-size="6.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">ศรัทธาสมุทร</text>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-tight text-white">
+          ศรัทธาสมุทร <span class="text-[#facc15]">2514</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-blue-100 font-medium mt-0.5 truncate">ระบบทะเบียนและฐานข้อมูลศิษย์เก่าออนไลน์</p>
+      </div>
+    </div>
+
+    <!-- 3-Tab Navigation Bar -->
+    <nav class="max-w-xl mx-auto px-3 grid grid-cols-3 gap-1 border-b-[3px] border-[#facc15]">
+      <button id="tabDirectory" onclick="switchTab('directory')" class="rounded-t-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 bg-[#facc15] text-slate-900 font-extrabold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <span class="text-xs sm:text-sm leading-none">ทำเนียบเพื่อน</span>
+      </button>
+
+      <button id="tabRegister" onclick="switchTab('register')" class="rounded-t-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-blue-100 hover:bg-white/10 font-bold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+        <span class="text-xs sm:text-sm leading-none">ลงทะเบียนใหม่</span>
+      </button>
+
+      <button id="tabManage" onclick="switchTab('manage')" class="rounded-t-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-blue-100 hover:bg-white/10 font-bold transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+        <span class="text-xs sm:text-sm leading-none">คู่มือ & จัดการ</span>
+      </button>
+    </nav>
+
+    <!-- Cloud / Firestore Status Bar -->
+    <div id="statusBanner" class="bg-[#009b55] text-white text-xs sm:text-sm py-1.5 px-4 flex items-center justify-center gap-2 font-bold shadow-inner transition-colors">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+      <span id="connectionStatusText">โหมดข้อมูลในเครื่อง (พร้อมเชื่อมต่อคลาวด์ Firestore)</span>
+      <span id="connectionDot" class="w-3.5 h-3.5 rounded-full bg-amber-300 border-[1.5px] border-slate-900 inline-block shrink-0"></span>
+    </div>
+  </header>
+
+  <!-- Font Size Controller -->
+  <div class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-slate-700 text-xs sm:text-sm font-semibold leading-snug">
+        <span class="font-serif font-bold text-slate-400 text-lg shrink-0">T</span>
+        <span>ปรับขนาดตัวหนังสือสำหรับคุณตาคุณยาย:</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnFontNormal" onclick="setFontSize('normal')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-white text-slate-700 transition">ปกติ</button>
+        <button id="btnFontLarge" onclick="setFontSize('large')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-[#1e3a8a] bg-[#1e3a8a] text-white shadow-sm leading-tight text-center transition">ใหญ่<br>(แนะนำ)</button>
+        <button id="btnFontXLarge" onclick="setFontSize('xlarge')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-white text-slate-700 leading-tight text-center transition">ใหญ่<br>มาก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: DIRECTORY VIEW (ทำเนียบเพื่อน) -->
+  <main id="viewDirectory" class="max-w-xl mx-auto px-4 pt-4 space-y-3.5">
+
+    <!-- Sample Data Alert Banner -->
+    <div id="sampleAlertBanner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-2 text-amber-900 text-sm font-bold">
+        <span>⚠️ มีข้อมูลตัวอย่างอยู่ในระบบ <span id="sampleCountBadge">0</span> รายการ</span>
+      </div>
+      <button onclick="clearSampleData()" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 rounded-xl text-sm font-bold shadow-sm transition">
+        ล้างข้อมูลตัวอย่าง
+      </button>
+    </div>
+
+    <!-- Summary & PDF Report Card -->
+    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+      <div>
+        <div class="text-slate-600 text-sm font-bold">จำนวนเพื่อนร่วมรุ่นที่ลงทะเบียน</div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="totalCount" class="text-4xl font-extrabold text-slate-900">5</span>
+          <span class="text-slate-600 font-bold text-base">ท่าน</span>
+        </div>
+      </div>
+      <div class="space-y-1.5">
+        <button onclick="openPdfPreviewModal()" class="bg-[#1e3a8a] hover:bg-blue-900 active:scale-95 text-white px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base inline-flex items-center gap-2 shadow transition">
+          <svg class="w-5 h-5 text-[#facc15]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span class="text-[#facc15]">พิมพ์รายงาน PDF</span>
+          <span class="bg-white text-slate-800 px-1 py-0.5 rounded text-xs leading-none">📄</span>
+        </button>
+        <p id="lineBrowserHint" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 font-semibold">
+          💡 เปิดใน LINE: หากกดบันทึก PDF ไม่ติด ให้กดปุ่มจุด 3 จุดมุมบนขวา เลือก <strong>"เปิดในเบราว์เซอร์เริ่มต้น"</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- Edit Mode Toggle Card -->
+    <div id="editModeCard" class="bg-white rounded-2xl px-4 py-3 shadow-sm border border-slate-200 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-slate-700 text-xs sm:text-sm font-bold">
+        <svg id="lockSvg" class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span id="editModeLabel">โหมดผู้ชมทั่วไป (ซ่อนปุ่มแก้ไข/ลบ)</span>
+      </div>
+      <button id="btnToggleEditMode" onclick="toggleEditMode()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold shadow-2xs transition shrink-0">
+        เปิดโหมดแก้ไข
+      </button>
+    </div>
+
+    <!-- Search Input -->
+    <div class="relative">
+      <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <input id="searchInput" type="text" oninput="renderList()" placeholder="พิมพ์ค้นหาชื่อเพื่อน, ชื่อเล่น, หรือจังหวัด..." class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 dynamic-text" />
+      <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">✕</button>
+    </div>
+
+    <!-- Alumni Cards Container -->
+    <div id="alumniList" class="space-y-4"></div>
+
+  </main>
+
+  <!-- TAB 2: REGISTER / EDIT MEMBER VIEW (ลงทะเบียนใหม่) -->
+  <section id="viewRegister" class="hidden max-w-xl mx-auto px-4 pt-4">
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h2 id="registerFormTitle" class="text-xl font-extrabold text-slate-900">ลงทะเบียนเพื่อนร่วมรุ่นใหม่</h2>
+        <button type="button" onclick="resetFormAndBack()" class="text-sm font-bold text-slate-500 hover:text-slate-800 px-3 py-1.5 rounded-xl bg-slate-100">กลับหน้าทำเนียบ</button>
+      </div>
+
+      <!-- LINE Auto-fill button (Visible when LIFF is active) -->
+      <button id="btnFillFromLine" type="button" onclick="fillFromLineProfile()" class="hidden w-full bg-[#06C755] hover:bg-[#05b34c] text-white py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+        <span>ดึงชื่อและรูปโปรไฟล์จาก LINE ของฉันอัตโนมัติ</span>
+      </button>
+
+      <form id="memberForm" onsubmit="saveMember(event)" class="space-y-3.5">
+        <input type="hidden" id="editMemberId" />
+
+        <!-- Photo Upload & Preview -->
+        <div class="flex items-center gap-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <img id="previewPhoto" src="" alt="รูปโปรไฟล์" class="w-20 h-20 rounded-full object-cover border-2 border-[#1e3a8a] bg-white shrink-0" />
+          <div class="space-y-1.5 flex-1">
+            <label class="block text-sm font-bold text-slate-700">รูปถ่ายปัจจุบัน</label>
+            <input type="file" id="photoFileInput" accept="image/*" onchange="handlePhotoUpload(event)" class="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-blue-50 file:text-blue-800 hover:file:bg-blue-100" />
+            <p class="text-xs text-slate-500">เลือกภาพจากมือถือ ระบบจะย่อขนาดให้อัตโนมัติ</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">คำนำหน้า / ชื่อ - นามสกุลจริง <span class="text-red-500">*</span></label>
+          <input type="text" id="inputFullName" required placeholder="เช่น นายเดชกษิณ ผลพิทักษ์" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none text-slate-900 font-semibold" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">ชื่อเล่น</label>
+            <input type="text" id="inputNickname" placeholder="เช่น จ้อย" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none text-slate-900 font-semibold" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+            <input type="tel" id="inputPhone" required placeholder="0888653132" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none text-slate-900 font-semibold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">LINE ID (ถ้ามี)</label>
+            <input type="text" id="inputLineId" placeholder="ไอดีไลน์สำหรับกดแชท" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none text-slate-900" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">จังหวัดที่พำนัก <span class="text-red-500">*</span></label>
+            <input type="text" id="inputProvince" required placeholder="เช่น สมุทรสงคราม" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none text-slate-900 font-semibold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">ที่อยู่ปัจจุบัน</label>
+          <textarea id="inputAddress" rows="2" placeholder="บ้านเลขที่ ซอย ตำบล อำเภอ รหัสไปรษณีย์" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none text-slate-900"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">ชีวิต / อาชีพปัจจุบัน</label>
+          <input type="text" id="inputOccupation" placeholder="เช่น ขรก.เกษียณ, ลูกจ้าง, ค้าขาย" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none text-slate-900" />
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="resetFormAndBack()" class="w-1/3 py-3.5 rounded-xl border border-slate-300 font-bold text-slate-700 hover:bg-slate-50">ยกเลิก</button>
+          <button type="submit" id="btnSubmitMember" class="w-2/3 py-3.5 rounded-xl bg-[#009b55] hover:bg-emerald-700 text-white font-extrabold shadow-md">บันทึกข้อมูลเพื่อน</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAB 3: GUIDE & MANAGEMENT VIEW (คู่มือ & จัดการ) -->
+  <section id="viewManage" class="hidden max-w-xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- Quick Share to LINE -->
+    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+        <span>📲 แชร์ทำเนียบรุ่นเข้ากลุ่ม LINE</span>
+      </h2>
+      <p class="text-sm text-slate-600">กดปุ่มด้านล่างเพื่อส่งลิงก์ทำเนียบศิษย์เก่า ศรัทธาสมุทร 2514 เข้าห้องแชทกลุ่มให้เพื่อนเปิดดูได้ทันที</p>
+      <button onclick="shareAppToLine()" class="w-full bg-[#06C755] hover:bg-[#05b34c] text-white py-3.5 px-4 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 shadow-sm transition">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        <span>ส่งทำเนียบเข้ากลุ่ม LINE</span>
+      </button>
+    </div>
+
+    <!-- User Guide for Seniors -->
+    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-extrabold text-[#1e3a8a]">📖 คู่มือการใช้งานฉบับย่อ (สำหรับเพื่อนร่วมรุ่น)</h2>
+      <ul class="space-y-2.5 text-sm sm:text-base text-slate-700">
+        <li class="flex items-start gap-2">
+          <span class="font-extrabold text-[#009b55]">1. โทรหาเพื่อน:</span>
+          <span>กดปุ่มสีเขียว <strong>"โทรหาเพื่อน"</strong> ระบบจะขึ้นเบอร์พร้อมกดโทรออกทันที</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="font-extrabold text-amber-600">2. ดูนามบัตร/คัดลอกเบอร์:</span>
+          <span>กดปุ่มไอคอนเอกสารสีส้มมุมขวาล่างของการ์ด เพื่อดูข้อมูลเต็มจอ คัดลอกเบอร์โทร หรือส่งเข้า LINE</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="font-extrabold text-[#1e3a8a]">3. ลงทะเบียนเพิ่มชื่อตัวเอง:</span>
+          <span>กดแท็บ <strong>"ลงทะเบียนใหม่"</strong> ด้านบน กรอกชื่อ-เบอร์โทร แล้วกดบันทึก</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="font-extrabold text-slate-800">4. แก้ไข/ลบรายชื่อ:</span>
+          <span>กดปุ่ม <strong>"เปิดโหมดแก้ไข"</strong> แล้วใส่รหัสผ่านรุ่น <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">2514</code></span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- LINE LIFF & Firebase Cloud Config -->
+    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-slate-900">⚙️ ตั้งค่าคลาวด์กลาง (ผู้ดูแลรุ่น)</h2>
+        <span id="cloudBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">ยังไม่เชื่อมต่อคลาวด์</span>
+      </div>
+
+      <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-2.5">
+        <label class="block font-extrabold text-blue-900 text-sm">☁️ Firebase Config (JSON) คลาวด์กองกลาง Firestore</label>
+        <p class="text-xs text-blue-800">วางโค้ด <code class="bg-white px-1 rounded">firebaseConfig</code> จากหน้าเว็บ Firebase เพื่อให้มือถือทุกเครื่องในกลุ่มเห็นข้อมูลตรงกันเรียลไทม์</p>
+        <textarea id="settingFirebaseConfig" rows="4" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="w-full px-3 py-2 rounded-xl border border-blue-300 bg-white text-xs font-mono"></textarea>
+        <div class="flex gap-2">
+          <button onclick="saveSystemSettings()" class="flex-1 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white font-bold text-sm shadow">บันทึกและเชื่อมต่อคลาวด์</button>
+          <button onclick="pushLocalToFirestore()" id="btnPushCloud" class="hidden py-2.5 px-3 rounded-xl bg-[#009b55] hover:bg-emerald-700 text-white font-bold text-xs shadow">ส่งข้อมูลในเครื่องขึ้นคลาวด์</button>
+        </div>
+      </div>
+
+      <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
+        <label class="block font-extrabold text-emerald-900 text-sm">💬 LINE LIFF ID (ไม่บังคับ - ใส่เมื่อทำลิงก์ LIFF)</label>
+        <p class="text-xs text-emerald-800">หากไม่มี LIFF ID สามารถส่งลิงก์เว็บปกติเข้ากลุ่มแชท LINE ได้เลย ใช้งานได้ครบทุกปุ่มครับ</p>
+        <input type="text" id="settingLiffId" placeholder="เช่น 2001234567-AbCdEfGh (เว้นว่างได้)" class="w-full px-3 py-2.5 rounded-xl border border-emerald-300 bg-white text-sm font-mono" />
+      </div>
+    </div>
+
+    <!-- Backup & Restore -->
+    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-lg font-extrabold text-slate-900">💾 สำรองและกู้คืนข้อมูล (JSON)</h2>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="exportJsonBackup()" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm">ดาวน์โหลดไฟล์สำรอง</button>
+        <label class="py-3 px-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-sm text-center cursor-pointer">
+          นำเข้าไฟล์สำรอง
+          <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Data Reset & Sample Clearing -->
+    <div class="bg-white rounded-3xl p-5 shadow-sm border border-red-200 space-y-2.5">
+      <h2 class="text-lg font-extrabold text-red-900">🧹 จัดการล้างข้อมูล / คืนค่าเริ่มต้น</h2>
+      <button onclick="clearSampleData()" class="w-full py-3 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">ล้างเฉพาะข้อมูลตัวอย่าง</button>
+      <button onclick="restoreInitialAlumniData()" class="w-full py-3 px-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-sm">โหลดรายชื่อศิษย์เก่า 5 ท่านเริ่มต้นกลับมา</button>
+      <button onclick="clearAllData()" class="w-full py-3 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">ล้างข้อมูลทั้งหมดในระบบ (รีเซ็ตเป็น 0)</button>
+    </div>
+
+  </section>
+
+  <!-- Modal: Member Detail Card -->
+  <div id="detailModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-[#1e3a8a] text-white p-4 flex items-center justify-between">
+        <span class="font-bold text-base">ข้อมูลติดต่อศิษย์เก่า ศรัทธาสมุทร 2514</span>
+        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="detailModalBody" class="p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Modal: PDF Preview & Export -->
+  <div id="pdfPreviewModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex flex-col">
+    <div class="bg-white border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-slate-900 text-base sm:text-lg">พรีวิวทำเนียบรุ่น (A4)</span>
+        <select id="pdfFilterScope" onchange="renderPdfPreview()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-700 bg-slate-50">
+          <option value="all">รายชื่อทั้งหมด</option>
+          <option value="filtered">เฉพาะที่ค้นหาอยู่</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnDownloadPdf" onclick="downloadPdfFile()" class="bg-[#009b55] hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 shadow">
+          <span>📥 บันทึกเป็นไฟล์ PDF</span>
+        </button>
+        <button onclick="window.print()" class="bg-[#1e3a8a] hover:bg-blue-900 text-white px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 shadow">
+          <span>🖨️ สั่งพิมพ์</span>
+        </button>
+        <button onclick="closePdfPreviewModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-2 rounded-xl font-bold text-sm">ปิด</button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-3 sm:p-6 bg-slate-600 flex justify-center">
+      <div id="pdfPrintableArea" class="bg-white w-full max-w-[210mm] min-h-[297mm] p-6 sm:p-8 shadow-2xl text-slate-900">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-bold z-50 transition-all text-center max-w-[90vw]"></div>
+
+  <!-- Firebase Compat SDK & Application Logic -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // [สำหรับผู้ดูแลรุ่น] หากต้องการฝังค่า Firebase และ LIFF ลงในโค้ดถาวร
+    // เพื่อให้เพื่อนในกลุ่มเปิดลิงก์แล้วเชื่อมต่อคลาวด์ทันทีโดยไม่ต้องตั้งค่าเอง ให้วางค่าตรงนี้:
+    // =========================================================================
+    const EMBEDDED_FIREBASE_CONFIG = null; 
+    // ตัวอย่าง:
+    // const EMBEDDED_FIREBASE_CONFIG = {
+    //   apiKey: "AIzaSy...",
+    //   authDomain: "satthasamut-2514.firebaseapp.com",
+    //   projectId: "satthasamut-2514",
+    //   storageBucket: "satthasamut-2514.appspot.com",
+    //   messagingSenderId: "123456789",
+    //   appId: "1:123456789:web:abcdef"
+    // };
+
+    const EMBEDDED_LIFF_ID = ""; // ตัวอย่าง: "2001234567-AbCdEfGh" (ไม่มีเว้นว่างไว้ได้)
+    const FIRESTORE_COLLECTION = "satthasamut_2514_alumni";
+
+    // Helper: Generate clean SVG Avatar Data URI
+    function createAvatarSvg(initials, bgColor) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <rect width="160" height="160" fill="${bgColor}"/>
+        <circle cx="80" cy="60" r="30" fill="#ffffff" fill-opacity="0.92"/>
+        <path d="M28 148 C28 114, 132 114, 132 148 Z" fill="#ffffff" fill-opacity="0.92"/>
+        <text x="80" y="138" font-family="sans-serif" font-size="22" font-weight="bold" fill="${bgColor}" text-anchor="middle">${initials}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // Verified 5 Alumni Records
+    const INITIAL_ALUMNI_DATA = [
+      {
+        id: 'alumni-001',
+        fullName: 'นายเดชกษิณ ผลพิทักษ์',
+        nickname: 'จ้อย',
+        phone: '0888653132',
+        lineId: '',
+        province: 'สมุทรสงคราม',
+        address: '110/77 ซ.ชุมสาย ต.แม่กลอง อ.เมือง จ.สมุทรสงคราม 75000',
+        occupation: 'ลูกจ้าง',
+        photo: createAvatarSvg('จ้อย', '#0284c7'),
+        isSample: false
+      },
+      {
+        id: 'alumni-002',
+        fullName: 'นายวงกต สายรัตนอินทร์',
+        nickname: 'ต้อย , กต',
+        phone: '0818046789',
+        lineId: '',
+        province: 'ราชบุรี',
+        address: '5 ซ 2 บ้านบางป่า ม.5 ต.บางป่า อ.เมืองฯ จ.ราชบุรี 70000',
+        occupation: 'ขรก.เกษียณ',
+        photo: createAvatarSvg('ต้อย', '#475569'),
+        isSample: false
+      },
+      {
+        id: 'alumni-003',
+        fullName: 'นายจิระศักดิ์ เปมะศิริ',
+        nickname: 'อ้วน',
+        phone: '0894463888',
+        lineId: '',
+        province: 'ชลบุรี',
+        address: '51/15 ม.6 ต.สัตหีบ อ.สัตหีบ จ.ชลบุรี 20180',
+        occupation: 'เกษียณ',
+        photo: createAvatarSvg('อ้วน', '#1d4ed8'),
+        isSample: false
+      },
+      {
+        id: 'alumni-004',
+        fullName: 'นายสมยศ รอดศัตรู',
+        nickname: 'ไม่มีครับ',
+        phone: '0819953192',
+        lineId: '',
+        province: 'สมุทรสงคราม',
+        address: '914/4 ถ.ราชญาติรักษา ต.แม่กลอง อ.เมืองฯ จ.สมุทรสงคราม 75000',
+        occupation: 'ค้าขายเล็กๆน้อยๆ',
+        photo: createAvatarSvg('สมยศ', '#0f766e'),
+        isSample: false
+      },
+      {
+        id: 'alumni-005',
+        fullName: 'นายสมบัติ งามเผือก',
+        nickname: 'ยักษ์',
+        phone: '0918855761',
+        lineId: '',
+        province: 'กรุงเทพ',
+        address: 'ม.เดอะแพลนดอนเมือง แขวงสนามบิน เขตดอนเมือง',
+        occupation: 'LifeStyle',
+        photo: createAvatarSvg('ยักษ์', '#6d28d9'),
+        isSample: false
+      }
+    ];
+
+    const STORAGE_KEY = 'satthasamut_2514_alumni_v2';
+    const SETTINGS_KEY = 'satthasamut_2514_settings_v1';
+    const EDIT_PASSCODE = '2514';
+
+    let alumniData = [];
+    let isEditMode = false;
+    let currentUploadedPhoto = '';
+    let liffProfile = null;
+    let db = null;
+    let firestoreUnsubscribe = null;
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      detectLineInAppBrowser();
+      loadLocalData();
+      loadSettings();
+      renderList();
+      initFirebaseFirestore();
+      initLineLiff();
+    });
+
+    function detectLineInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      if (/Line/i.test(ua)) {
+        document.getElementById('lineBrowserHint').classList.remove('hidden');
+      }
+    }
+
+    function loadLocalData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          alumniData = JSON.parse(saved);
+        } catch (e) {
+          alumniData = [...INITIAL_ALUMNI_DATA];
+        }
+      } else {
+        alumniData = [...INITIAL_ALUMNI_DATA];
+        saveLocalData();
+      }
+    }
+
+    function saveLocalData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(alumniData));
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // FIREBASE CLOUD FIRESTORE REAL-TIME SYNC
+    // =========================================================================
+    function getActiveFirebaseConfig() {
+      if (EMBEDDED_FIREBASE_CONFIG && EMBEDDED_FIREBASE_CONFIG.projectId) {
+        return EMBEDDED_FIREBASE_CONFIG;
+      }
+      const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      if (settings.firebaseConfig) {
+        try {
+          let raw = settings.firebaseConfig.trim();
+          // Allow users to paste either pure JSON or JS object snippet
+          if (raw.includes('{')) {
+            raw = raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1);
+            // Convert unquoted keys to valid JSON if pasted from JS snippet
+            const jsonFixed = raw.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"');
+            return JSON.parse(jsonFixed);
+          }
+        } catch (e) {
+          console.warn('Invalid Firebase config format:', e);
+        }
+      }
+      return null;
+    }
+
+    function updateCloudStatusUI(connected, labelText) {
+      const banner = document.getElementById('statusBanner');
+      const statusText = document.getElementById('connectionStatusText');
+      const dot = document.getElementById('connectionDot');
+      const badge = document.getElementById('cloudBadge');
+      const pushBtn = document.getElementById('btnPushCloud');
+
+      statusText.textContent = labelText;
+      if (connected) {
+        banner.className = 'bg-[#009b55] text-white text-xs sm:text-sm py-1.5 px-4 flex items-center justify-center gap-2 font-bold shadow-inner transition-colors';
+        dot.className = 'w-3.5 h-3.5 rounded-full bg-[#22c55e] border-[1.5px] border-slate-900 inline-block shrink-0';
+        badge.textContent = 'เชื่อมต่อคลาวด์แล้ว';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        pushBtn.classList.remove('hidden');
+      } else {
+        banner.className = 'bg-[#009b55] text-white text-xs sm:text-sm py-1.5 px-4 flex items-center justify-center gap-2 font-bold shadow-inner transition-colors';
+        dot.className = 'w-3.5 h-3.5 rounded-full bg-amber-300 border-[1.5px] border-slate-900 inline-block shrink-0';
+        badge.textContent = 'โหมดในเครื่อง';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+        pushBtn.classList.add('hidden');
+      }
+    }
+
+    async function initFirebaseFirestore() {
+      const config = getActiveFirebaseConfig();
+      if (!config || typeof firebase === 'undefined') {
+        updateCloudStatusUI(false, 'โหมดข้อมูลในเครื่อง (พร้อมเชื่อมต่อคลาวด์ Firestore)');
+        return;
+      }
+
+      try {
+        if (firestoreUnsubscribe) {
+          firestoreUnsubscribe();
+          firestoreUnsubscribe = null;
+        }
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(config);
+        db = firebase.firestore(app);
+
+        updateCloudStatusUI(true, 'กำลังซิงก์ข้อมูลคลาวด์กองกลาง (Firestore)...');
+
+        firestoreUnsubscribe = db.collection(FIRESTORE_COLLECTION)
+          .orderBy('orderIndex', 'asc')
+          .onSnapshot(async (snapshot) => {
+            if (snapshot.empty) {
+              // Seed initial 5 alumni records if Firestore is completely empty
+              const batch = db.batch();
+              INITIAL_ALUMNI_DATA.forEach((item, idx) => {
+                const ref = db.collection(FIRESTORE_COLLECTION).doc(item.id);
+                batch.set(ref, { ...item, orderIndex: idx + 1, updatedAt: Date.now() });
+              });
+              await batch.commit();
+              return;
+            }
+
+            const cloudList = [];
+            snapshot.forEach(doc => {
+              cloudList.push({ id: doc.id, ...doc.data() });
+            });
+            alumniData = cloudList;
+            saveLocalData();
+            renderList();
+            updateCloudStatusUI(true, 'เชื่อมต่อคลาวด์กองกลาง (Firestore) เรียลไทม์');
+          }, (err) => {
+            console.error('Firestore listener error:', err);
+            updateCloudStatusUI(false, 'เชื่อมต่อคลาวด์ไม่สำเร็จ (ตรวจสอบ Rules ใน Firebase)');
+          });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        updateCloudStatusUI(false, 'ค่า Firebase Config ไม่ถูกต้อง');
+      }
+    }
+
+    async function syncSaveMemberToCloud(memberObj) {
+      if (!db) return;
+      const orderIndex = memberObj.orderIndex || (alumniData.length + 1);
+      await db.collection(FIRESTORE_COLLECTION).doc(memberObj.id).set({
+        ...memberObj,
+        orderIndex,
+        updatedAt: Date.now()
+      }, { merge: true });
+    }
+
+    async function syncDeleteMemberFromCloud(id) {
+      if (!db) return;
+      await db.collection(FIRESTORE_COLLECTION).doc(id).delete();
+    }
+
+    async function pushLocalToFirestore() {
+      if (!db) {
+        alert('กรุณากรอกและบันทึก Firebase Config ก่อนครับ');
+        return;
+      }
+      if (!confirm(`ต้องการส่งรายชื่อในเครื่องทั้ง ${alumniData.length} ท่าน ขึ้นคลาวด์กลาง Firestore ใช่หรือไม่?`)) return;
+      try {
+        const batch = db.batch();
+        alumniData.forEach((item, idx) => {
+          const ref = db.collection(FIRESTORE_COLLECTION).doc(item.id);
+          batch.set(ref, { ...item, orderIndex: idx + 1, updatedAt: Date.now() }, { merge: true });
+        });
+        await batch.commit();
+        showToast('ส่งข้อมูลขึ้นคลาวด์กลางเรียบร้อยแล้ว');
+      } catch (e) {
+        alert('เกิดข้อผิดพลาดในการส่งขึ้นคลาวด์: ' + e.message);
+      }
+    }
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      const views = {
+        directory: document.getElementById('viewDirectory'),
+        register: document.getElementById('viewRegister'),
+        manage: document.getElementById('viewManage')
+      };
+      const tabs = {
+        directory: document.getElementById('tabDirectory'),
+        register: document.getElementById('tabRegister'),
+        manage: document.getElementById('tabManage')
+      };
+
+      Object.keys(views).forEach(k => {
+        if (k === tabName) {
+          views[k].classList.remove('hidden');
+          tabs[k].className = 'rounded-t-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 bg-[#facc15] text-slate-900 font-extrabold transition';
+        } else {
+          views[k].classList.add('hidden');
+          tabs[k].className = 'rounded-t-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-blue-100 hover:bg-white/10 font-bold transition';
+        }
+      });
+
+      if (tabName === 'register' && !document.getElementById('editMemberId').value) {
+        prepareRegisterForm();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Font Size Switching
+    function setFontSize(size) {
+      document.body.classList.remove('font-normal', 'font-large', 'font-xlarge');
+      document.body.classList.add('font-' + size);
+
+      const btns = {
+        normal: document.getElementById('btnFontNormal'),
+        large: document.getElementById('btnFontLarge'),
+        xlarge: document.getElementById('btnFontXLarge')
+      };
+      Object.keys(btns).forEach(k => {
+        const baseCls = k === 'normal'
+          ? 'px-3 py-2 rounded-xl text-xs sm:text-sm transition '
+          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm leading-tight text-center transition ';
+        if (k === size) {
+          btns[k].className = baseCls + 'font-extrabold border border-[#1e3a8a] bg-[#1e3a8a] text-white shadow-sm';
+        } else {
+          btns[k].className = baseCls + 'font-bold border border-slate-300 bg-white text-slate-700';
+        }
+      });
+    }
+
+    // Toggle Edit Mode with Passcode
+    function toggleEditMode() {
+      if (!isEditMode) {
+        const code = prompt('กรุณากรอกรหัสผ่านผู้ดูแลรุ่น (รหัสเริ่มต้น: 2514):');
+        if (code === null) return;
+        if (code.trim() !== EDIT_PASSCODE) {
+          alert('รหัสผ่านไม่ถูกต้องครับ');
+          return;
+        }
+        isEditMode = true;
+        document.getElementById('editModeLabel').textContent = 'เปิดโหมดแก้ไขแล้ว (แก้ไข/ลบรายชื่อได้)';
+        document.getElementById('editModeCard').classList.add('border-amber-400', 'bg-amber-50/50');
+        const btn = document.getElementById('btnToggleEditMode');
+        btn.textContent = 'ปิดโหมดแก้ไข';
+        btn.className = 'px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-bold transition shrink-0';
+        showToast('ปลดล็อกโหมดแก้ไขเรียบร้อยแล้ว');
+      } else {
+        isEditMode = false;
+        document.getElementById('editModeLabel').textContent = 'โหมดผู้ชมทั่วไป (ซ่อนปุ่มแก้ไข/ลบ)';
+        document.getElementById('editModeCard').classList.remove('border-amber-400', 'bg-amber-50/50');
+        const btn = document.getElementById('btnToggleEditMode');
+        btn.textContent = 'เปิดโหมดแก้ไข';
+        btn.className = 'px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold shadow-2xs transition shrink-0';
+        showToast('ล็อกโหมดผู้ชมทั่วไปแล้ว');
+      }
+      renderList();
+    }
+
+    // Filter & Render Alumni List
+    function getFilteredData() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', q.length === 0);
+      if (!q) return alumniData;
+      return alumniData.filter(m =>
+        (m.fullName && m.fullName.toLowerCase().includes(q)) ||
+        (m.nickname && m.nickname.toLowerCase().includes(q)) ||
+        (m.province && m.province.toLowerCase().includes(q)) ||
+        (m.address && m.address.toLowerCase().includes(q)) ||
+        (m.occupation && m.occupation.toLowerCase().includes(q)) ||
+        (m.phone && m.phone.includes(q))
+      );
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderList();
+    }
+
+    function renderList() {
+      const listEl = document.getElementById('alumniList');
+      const filtered = getFilteredData();
+      document.getElementById('totalCount').textContent = alumniData.length;
+
+      // Sample banner check
+      const sampleCount = alumniData.filter(m => m.isSample).length;
+      const sampleBanner = document.getElementById('sampleAlertBanner');
+      if (sampleCount > 0) {
+        document.getElementById('sampleCountBadge').textContent = sampleCount;
+        sampleBanner.classList.remove('hidden');
+      } else {
+        sampleBanner.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center border border-slate-200 shadow-sm space-y-2">
+            <div class="text-4xl">🔍</div>
+            <div class="font-bold text-slate-700 text-lg">ไม่พบรายชื่อเพื่อนร่วมรุ่นที่ค้นหา</div>
+            <p class="text-sm text-slate-500">ลองค้นหาด้วยชื่อเล่น จังหวัด หรือกดแท็บ "ลงทะเบียนใหม่"</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((m) => {
+        const fullAddress = `${m.province || ''} ${m.address ? '(' + m.address + ')' : ''}`.trim();
+        const cleanPhone = (m.phone || '').replace(/[^0-9+]/g, '');
+        const sampleBadge = m.isSample
+          ? `<span class="inline-block bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold px-2 py-0.5 rounded-md ml-1">ข้อมูลตัวอย่าง</span>`
+          : '';
+
+        const editControls = isEditMode ? `
+          <div class="mt-3 pt-3 border-t border-dashed border-slate-200 flex gap-2">
+            <button onclick="openEditMember('${m.id}')" class="flex-1 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-sm flex items-center justify-center gap-1.5">
+              <span>✏️ แก้ไขข้อมูล</span>
+            </button>
+            <button onclick="deleteMember('${m.id}')" class="flex-1 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-sm flex items-center justify-center gap-1.5">
+              <span>🗑️ ลบรายชื่อ</span>
+            </button>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 transition hover:shadow-md">
+            <div class="flex items-start gap-3.5 sm:gap-4">
+              <img src="${m.photo || createAvatarSvg('เพื่อน', '#1e3a8a')}" alt="${m.fullName}" onclick="openDetailModal('${m.id}')" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-slate-200 shadow-sm shrink-0 cursor-pointer bg-slate-100" />
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <h3 class="dynamic-title font-extrabold text-slate-900 break-words">
+                  ${m.fullName} ${sampleBadge}
+                </h3>
+
+                <div class="dynamic-text flex flex-wrap items-center gap-1.5">
+                  <span class="text-slate-500 font-semibold">ชื่อเล่น:</span>
+                  <span class="bg-[#fef08a] text-slate-900 font-extrabold px-2.5 py-0.5 rounded-lg">${m.nickname || '-'}</span>
+                </div>
+
+                <div class="dynamic-text text-slate-800 break-words">
+                  <span class="text-slate-500 font-semibold">พำนักอยู่:</span>
+                  <span>${fullAddress || '-'}</span>
+                </div>
+
+                <div class="dynamic-text text-slate-800">
+                  <span class="text-slate-500 font-semibold">ชีวิต/อาชีพ:</span>
+                  <span class="italic font-medium">${m.occupation || '-'}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-4 flex items-center gap-2.5">
+              <a href="tel:${cleanPhone}" class="flex-1 bg-[#009b55] hover:bg-emerald-700 active:scale-95 text-white py-3.5 px-4 rounded-2xl font-extrabold dynamic-btn flex items-center justify-center gap-2.5 shadow-sm transition">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <span>โทรหาเพื่อน</span>
+              </a>
+
+              <button onclick="openDetailModal('${m.id}')" title="ดูรายละเอียด คัดลอกเบอร์ และแชท LINE" class="w-14 h-14 rounded-2xl border border-slate-200 bg-white hover:bg-amber-50 active:scale-95 flex items-center justify-center text-[#ea580c] shadow-xs shrink-0 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </button>
+            </div>
+
+            ${editControls}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Copy Phone Helper for Seniors
+    function copyPhoneNumber(phone) {
+      if (!phone) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).then(() => {
+          showToast(`คัดลอกเบอร์ ${phone} เรียบร้อยแล้ว`);
+        }).catch(() => fallbackCopy(phone));
+      } else {
+        fallbackCopy(phone);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`คัดลอกเบอร์ ${text} เรียบร้อยแล้ว`);
+    }
+
+    // LINE Integration Functions
+    function chatWithMemberOnLine(id) {
+      const m = alumniData.find(x => x.id === id);
+      if (!m) return;
+
+      if (m.lineId && m.lineId.trim() !== '') {
+        const cleanId = m.lineId.trim().replace(/^@/, '');
+        window.open(`https://line.me/ti/p/~${encodeURIComponent(cleanId)}`, '_blank');
+      } else {
+        const text = `สวัสดีเพื่อน ${m.fullName} (${m.nickname || ''}) จากทำเนียบรุ่น ศรัทธาสมุทร 2514
+เบอร์โทร: ${m.phone}`;
+        window.open(`https://line.me/R/msg/text/?${encodeURIComponent(text)}`, '_blank');
+      }
+    }
+
+    function shareAppToLine() {
+      const pageUrl = window.location.href.startsWith('http') ? `
+กดเปิดดูทำเนียบออนไลน์: ${window.location.href}` : '';
+      const msg = `📋 ทำเนียบศิษย์เก่า ศรัทธาสมุทร 2514
+รวมรายชื่อเพื่อนร่วมรุ่นทั้งหมด ${alumniData.length} ท่าน กดโทรออกหรือลงทะเบียนเพิ่มได้ทันที${pageUrl}`;
+      window.open(`https://line.me/R/msg/text/?${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function shareMemberCardToLine(id) {
+      const m = alumniData.find(x => x.id === id);
+      if (!m) return;
+      const msg = `👤 ข้อมูลติดต่อเพื่อนร่วมรุ่น ศรัทธาสมุทร 2514
+ชื่อ: ${m.fullName}
+ชื่อเล่น: ${m.nickname || '-'}
+โทร: ${m.phone}
+ที่อยู่: ${m.province} ${m.address || ''}
+อาชีพ: ${m.occupation || '-'}`;
+      window.open(`https://line.me/R/msg/text/?${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    async function initLineLiff() {
+      const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      const activeLiffId = EMBEDDED_LIFF_ID || settings.liffId;
+      if (!activeLiffId || typeof liff === 'undefined') return;
+      try {
+        await liff.init({ liffId: activeLiffId });
+        if (liff.isLoggedIn()) {
+          liffProfile = await liff.getProfile();
+          document.getElementById('btnFillFromLine').classList.remove('hidden');
+        }
+      } catch (err) {
+        console.warn('LIFF init skipped:', err);
+      }
+    }
+
+    function fillFromLineProfile() {
+      if (!liffProfile) return;
+      document.getElementById('inputFullName').value = liffProfile.displayName || '';
+      if (liffProfile.pictureUrl) {
+        currentUploadedPhoto = liffProfile.pictureUrl;
+        document.getElementById('previewPhoto').src = liffProfile.pictureUrl;
+      }
+      showToast('ดึงข้อมูลจาก LINE เรียบร้อยแล้ว');
+    }
+
+    // Register / Edit Member Form
+    function prepareRegisterForm() {
+      document.getElementById('memberForm').reset();
+      document.getElementById('editMemberId').value = '';
+      document.getElementById('registerFormTitle').textContent = 'ลงทะเบียนเพื่อนร่วมรุ่นใหม่';
+      currentUploadedPhoto = createAvatarSvg('ใหม่', '#009b55');
+      document.getElementById('previewPhoto').src = currentUploadedPhoto;
+    }
+
+    function openEditMember(id) {
+      const m = alumniData.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('memberForm').reset();
+      document.getElementById('registerFormTitle').textContent = 'แก้ไขข้อมูลเพื่อนร่วมรุ่น';
+      document.getElementById('editMemberId').value = m.id;
+      document.getElementById('inputFullName').value = m.fullName || '';
+      document.getElementById('inputNickname').value = m.nickname || '';
+      document.getElementById('inputPhone').value = m.phone || '';
+      document.getElementById('inputLineId').value = m.lineId || '';
+      document.getElementById('inputProvince').value = m.province || '';
+      document.getElementById('inputAddress').value = m.address || '';
+      document.getElementById('inputOccupation').value = m.occupation || '';
+      currentUploadedPhoto = m.photo || createAvatarSvg('เพื่อน', '#1e3a8a');
+      document.getElementById('previewPhoto').src = currentUploadedPhoto;
+      switchTab('register');
+    }
+
+    function resetFormAndBack() {
+      document.getElementById('memberForm').reset();
+      document.getElementById('editMemberId').value = '';
+      switchTab('directory');
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 260;
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxDim) { h *= maxDim / w; w = maxDim; }
+          } else {
+            if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          currentUploadedPhoto = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('previewPhoto').src = currentUploadedPhoto;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveMember(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitMember');
+      const origText = btn.textContent;
+      btn.textContent = 'กำลังบันทึก...';
+      btn.disabled = true;
+
+      try {
+        const editId = document.getElementById('editMemberId').value;
+        const fullName = document.getElementById('inputFullName').value.trim();
+        const nickname = document.getElementById('inputNickname').value.trim();
+        const phone = document.getElementById('inputPhone').value.trim();
+        const lineId = document.getElementById('inputLineId').value.trim();
+        const province = document.getElementById('inputProvince').value.trim();
+        const address = document.getElementById('inputAddress').value.trim();
+        const occupation = document.getElementById('inputOccupation').value.trim();
+
+        let targetObj = null;
+
+        if (editId) {
+          const idx = alumniData.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            targetObj = {
+              ...alumniData[idx],
+              fullName, nickname, phone, lineId, province, address, occupation,
+              photo: currentUploadedPhoto,
+              isSample: false
+            };
+            alumniData[idx] = targetObj;
+          }
+        } else {
+          targetObj = {
+            id: 'alumni-' + Date.now(),
+            fullName, nickname, phone, lineId, province, address, occupation,
+            photo: currentUploadedPhoto,
+            isSample: false,
+            orderIndex: alumniData.length + 1
+          };
+          alumniData.push(targetObj);
+        }
+
+        saveLocalData();
+        if (db && targetObj) {
+          await syncSaveMemberToCloud(targetObj);
+        }
+
+        showToast(editId ? 'บันทึกการแก้ไขข้อมูลเรียบร้อย' : 'ลงทะเบียนเพื่อนร่วมรุ่นใหม่สำเร็จ');
+        document.getElementById('editMemberId').value = '';
+        renderList();
+        switchTab('directory');
+      } catch (err) {
+        alert('บันทึกขึ้นคลาวด์ไม่สำเร็จ (บันทึกไว้ในเครื่องแล้ว): ' + err.message);
+        renderList();
+        switchTab('directory');
+      } finally {
+        btn.textContent = origText;
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteMember(id) {
+      const m = alumniData.find(x => x.id === id);
+      if (!m) return;
+      if (!confirm(`ยืนยันการลบรายชื่อ "${m.fullName}" ออกจากระบบใช่หรือไม่?`)) return;
+      alumniData = alumniData.filter(x => x.id !== id);
+      saveLocalData();
+      if (db) {
+        try { await syncDeleteMemberFromCloud(id); } catch (e) { console.warn(e); }
+      }
+      renderList();
+      showToast('ลบรายชื่อเรียบร้อยแล้ว');
+    }
+
+    // Detail Modal (Includes Direct Call, Copy Phone, LINE Chat & LINE Card Share)
+    function openDetailModal(id) {
+      const m = alumniData.find(x => x.id === id);
+      if (!m) return;
+      const cleanPhone = (m.phone || '').replace(/[^0-9+]/g, '');
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="flex flex-col items-center text-center space-y-2">
+          <img src="${m.photo}" alt="${m.fullName}" class="w-28 h-28 rounded-full object-cover border-4 border-[#1e3a8a] shadow" />
+          <h3 class="text-2xl font-extrabold text-slate-900">${m.fullName}</h3>
+          <span class="bg-[#fef08a] text-slate-900 font-extrabold px-3 py-1 rounded-xl text-base">ชื่อเล่น: ${m.nickname || '-'}</span>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-4 space-y-2.5 text-base border border-slate-200">
+          <div class="flex items-center justify-between gap-2">
+            <div><strong class="text-slate-600">เบอร์โทร:</strong> <span class="font-extrabold text-emerald-700">${m.phone || '-'}</span></div>
+            <button onclick="copyPhoneNumber('${m.phone}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 shrink-0">📋 คัดลอกเบอร์</button>
+          </div>
+          <div><strong class="text-slate-600">LINE ID:</strong> <span>${m.lineId || 'ไม่ได้ระบุ'}</span></div>
+          <div><strong class="text-slate-600">จังหวัด:</strong> <span>${m.province || '-'}</span></div>
+          <div><strong class="text-slate-600">ที่อยู่:</strong> <span>${m.address || '-'}</span></div>
+          <div><strong class="text-slate-600">ชีวิต/อาชีพ:</strong> <span>${m.occupation || '-'}</span></div>
+        </div>
+        <div class="space-y-2">
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="tel:${cleanPhone}" class="bg-[#009b55] text-white py-3 rounded-xl font-bold text-center">📞 โทรหาเพื่อน</a>
+            <button onclick="chatWithMemberOnLine('${m.id}')" class="bg-[#4f46e5] text-white py-3 rounded-xl font-bold">💬 แชท LINE</button>
+          </div>
+          <button onclick="shareMemberCardToLine('${m.id}')" class="w-full bg-[#06C755] text-white py-3 rounded-xl font-bold">📲 ส่งนามบัตรนี้เข้ากลุ่ม LINE</button>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    // PDF Preview & Export
+    function openPdfPreviewModal() {
+      renderPdfPreview();
+      document.getElementById('pdfPreviewModal').classList.remove('hidden');
+    }
+
+    function closePdfPreviewModal() {
+      document.getElementById('pdfPreviewModal').classList.add('hidden');
+    }
+
+    function renderPdfPreview() {
+      const scope = document.getElementById('pdfFilterScope').value;
+      const records = scope === 'filtered' ? getFilteredData() : alumniData;
+      const todayStr = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      const rowsHtml = records.map((m, i) => `
+        <tr class="border-b border-slate-300">
+          <td class="py-2.5 px-2 text-center font-bold">${i + 1}</td>
+          <td class="py-2.5 px-2 text-center">
+            <img src="${m.photo}" class="w-12 h-12 rounded-full object-cover mx-auto border border-slate-300" />
+          </td>
+          <td class="py-2.5 px-3 font-bold text-slate-900">${m.fullName}</td>
+          <td class="py-2.5 px-2 font-bold text-slate-800">${m.nickname || '-'}</td>
+          <td class="py-2.5 px-2 font-bold text-emerald-800">${m.phone || '-'}</td>
+          <td class="py-2.5 px-2">${m.province || '-'}</td>
+          <td class="py-2.5 px-3 text-xs leading-relaxed">
+            <div>${m.address || '-'}</div>
+            <div class="italic text-slate-600 mt-0.5">${m.occupation || ''}</div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('pdfPrintableArea').innerHTML = `
+        <div class="border-b-2 border-[#1e3a8a] pb-4 mb-4 flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-extrabold text-[#1e3a8a]">ทำเนียบศิษย์เก่า ศรัทธาสมุทร 2514</h1>
+            <p class="text-sm text-slate-600 mt-0.5">ระบบทะเบียนและฐานข้อมูลศิษย์เก่าออนไลน์ • พิมพ์เมื่อวันที่ ${todayStr}</p>
+          </div>
+          <div class="text-right">
+            <div class="text-sm text-slate-600">จำนวนรายชื่อในรายงาน</div>
+            <div class="text-2xl font-extrabold text-[#1e3a8a]">${records.length} ท่าน</div>
+          </div>
+        </div>
+
+        <table class="w-full border-collapse text-sm">
+          <thead>
+            <tr class="bg-[#1e3a8a] text-white">
+              <th class="py-2.5 px-2 text-center w-12">ลำดับ</th>
+              <th class="py-2.5 px-2 text-center w-16">รูปภาพ</th>
+              <th class="py-2.5 px-3 text-left">ชื่อ - นามสกุลจริง</th>
+              <th class="py-2.5 px-2 text-left w-24">ชื่อเล่น</th>
+              <th class="py-2.5 px-2 text-left w-28">เบอร์โทรศัพท์</th>
+              <th class="py-2.5 px-2 text-left w-28">จังหวัด</th>
+              <th class="py-2.5 px-3 text-left">ที่อยู่ / สถานะอาชีพ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function downloadPdfFile() {
+      const element = document.getElementById('pdfPrintableArea');
+      const btn = document.getElementById('btnDownloadPdf');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span>⏳ กำลังสร้างไฟล์ PDF...</span>';
+      btn.disabled = true;
+
+      const opt = {
+        margin: 8,
+        filename: `ทำเนียบศิษย์เก่า_ศรัทธาสมุทร_2514.pdf`,
+        image: { type: 'jpeg', quality: 0.96 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        showToast('บันทึกไฟล์ PDF เรียบร้อยแล้ว');
+      }).catch(() => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        alert('หากเปิดในแอป LINE แล้วดาวน์โหลดไม่ได้ ให้กดปุ่มจุด 3 จุดมุมบนขวา เลือก "เปิดในเบราว์เซอร์เริ่มต้น" (Chrome/Safari) แล้วกดบันทึก PDF อีกครั้งครับ');
+      });
+    }
+
+    // Settings, Backup & Sample Data Clearing
+    function loadSettings() {
+      const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      document.getElementById('settingLiffId').value = EMBEDDED_LIFF_ID || settings.liffId || '';
+      document.getElementById('settingFirebaseConfig').value = EMBEDDED_FIREBASE_CONFIG
+        ? JSON.stringify(EMBEDDED_FIREBASE_CONFIG, null, 2)
+        : (settings.firebaseConfig || '');
+    }
+
+    function saveSystemSettings() {
+      const liffId = document.getElementById('settingLiffId').value.trim();
+      const firebaseConfig = document.getElementById('settingFirebaseConfig').value.trim();
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ liffId, firebaseConfig }));
+      initFirebaseFirestore();
+      initLineLiff();
+      showToast('บันทึกการตั้งค่าและเริ่มเชื่อมต่อคลาวด์แล้ว');
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(alumniData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup_satthasamut_2514_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์สำรองข้อมูลแล้ว');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported)) throw new Error('Invalid format');
+          alumniData = imported;
+          saveLocalData();
+          if (db) {
+            const batch = db.batch();
+            alumniData.forEach((item, idx) => {
+              const ref = db.collection(FIRESTORE_COLLECTION).doc(item.id || ('alumni-' + idx));
+              batch.set(ref, { ...item, orderIndex: idx + 1, updatedAt: Date.now() });
+            });
+            await batch.commit();
+          }
+          renderList();
+          switchTab('directory');
+          showToast(`นำเข้าข้อมูลสำเร็จ ${imported.length} รายการ`);
+        } catch (err) {
+          alert('ไฟล์สำรองไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจากระบบนี้');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function verifyAdminBeforeClear() {
+      if (isEditMode) return true;
+      const code = prompt('กรุณากรอกรหัสผ่านโหมดแก้ไขเพื่อยืนยันการล้างข้อมูล (รหัส: 2514):');
+      return code !== null && code.trim() === EDIT_PASSCODE;
+    }
+
+    async function clearSampleData() {
+      const sampleItems = alumniData.filter(m => m.isSample);
+      if (sampleItems.length === 0) {
+        alert('ขณะนี้ไม่มีข้อมูลตัวอย่างอยู่ในระบบแล้วครับ');
+        return;
+      }
+      if (!verifyAdminBeforeClear()) {
+        alert('รหัสผ่านไม่ถูกต้อง ยกเลิกการลบข้อมูล');
+        return;
+      }
+      if (!confirm(`ยืนยันการลบข้อมูลตัวอย่างจำนวน ${sampleItems.length} รายการใช่หรือไม่?`)) return;
+      alumniData = alumniData.filter(m => !m.isSample);
+      saveLocalData();
+      if (db) {
+        for (const s of sampleItems) {
+          await syncDeleteMemberFromCloud(s.id);
+        }
+      }
+      renderList();
+      showToast('ล้างข้อมูลตัวอย่างเรียบร้อยแล้ว');
+    }
+
+    async function restoreInitialAlumniData() {
+      if (!confirm('ต้องการโหลดรายชื่อศิษย์เก่าทั้ง 5 ท่านจากทำเนียบเริ่มต้นกลับมาใช่หรือไม่?')) return;
+      alumniData = [...INITIAL_ALUMNI_DATA];
+      saveLocalData();
+      if (db) {
+        const batch = db.batch();
+        alumniData.forEach((item, idx) => {
+          const ref = db.collection(FIRESTORE_COLLECTION).doc(item.id);
+          batch.set(ref, { ...item, orderIndex: idx + 1, updatedAt: Date.now() });
+        });
+        await batch.commit();
+      }
+      renderList();
+      switchTab('directory');
+      showToast('โหลดรายชื่อศิษย์เก่าทั้ง 5 ท่านเรียบร้อย');
+    }
+
+    async function clearAllData() {
+      if (!verifyAdminBeforeClear()) {
+        alert('รหัสผ่านไม่ถูกต้อง ยกเลิกการล้างข้อมูล');
+        return;
+      }
+      if (!confirm('คำเตือน: ต้องการล้างรายชื่อทั้งหมดในระบบให้เป็น 0 รายการใช่หรือไม่?')) return;
+      const oldList = [...alumniData];
+      alumniData = [];
+      saveLocalData();
+      if (db) {
+        for (const item of oldList) {
+          await syncDeleteMemberFromCloud(item.id);
+        }
+      }
+      renderList();
+      switchTab('directory');
+      showToast('ล้างข้อมูลทั้งหมดในระบบเรียบร้อยแล้ว');
+    }
+  </script>
+</body>
+</html>
